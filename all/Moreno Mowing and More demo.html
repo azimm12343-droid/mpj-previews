@@ -141,7 +141,7 @@ function opts(sel){return S.c.map(function(c){return'<option value="'+c.id+'"'+(
 function dopts(sel){return DAYS.map(function(d,i){return'<option value="'+i+'"'+(i==sel?' selected':'')+'>'+d+'</option>'}).join('')}
 function sopts(){return TR.svc.map(function(s,i){return'<option value="'+i+'">'+esc(s[0])+' ($'+s[1]+')</option>'}).join('')}
 var CW=TR.cw,CWS=TR.cw+'s',JW=TR.jw,JWS=TR.jw+'s';
-function render(){var h='<div class="top"><b>'+esc(T)+' · Owner Dashboard</b>'+(LIVE?'<button class="x" id="od-lo">Log out</button>':'')+'<button class="x" id="od-x">Close</button></div><div class="tabs">';
+function render(){var h='<div class="top"><b>'+esc(T)+' · Owner Dashboard</b>'+(LIVE&&!DEMO?'<button class="x" id="od-lo">Log out</button>':'')+'<button class="x" id="od-x">Close</button></div><div class="tabs">';
 var TB=[['home','Overview'],['sched',TR.jw=='Appointment'?'Appointments':'Schedule']];if(TR.route)TB.push(['routes','Routes']);TB=TB.concat([['cust',CWS],['quotes','Estimates'],['inv','Invoices'],['msg','Texts'],['leads','Leads'],['rep','Reports']]);
 TB.forEach(function(t){var n=t[0]=='leads'?S.l.filter(function(l){return l.st=='new'}).length:0;h+='<button data-t="'+t[0]+'" class="'+(tab==t[0]?'on':'')+'">'+t[1]+(n?' ('+n+')':'')+'</button>'});
 h+='</div><main>'+(ERR?'<div class="note" style="color:#a31515">Could not save: '+esc(ERR)+'</div>':'')+(S.sample?'<div class="note">Sample data so you can see how it works. Everything you add saves on this device only. <button class="btn s" id="od-clr">Clear sample data</button></div>':'')+view()+'</main>';$('od').innerHTML=h;wire()}
